@@ -31,13 +31,14 @@ def parse_soundscape_filename(name: str | Path) -> dict[str, str | int]:
     m = SOUNDSCAPE_FNAME_RE.fullmatch(stem)
     if not m:
         raise ValueError(f"Unexpected soundscape filename: {stem!r}")
-    file_id, site, date_utc, time_utc = m.groups()
+    file_id_s, site, date_utc, time_utc = m.groups()
+    file_id = int(file_id_s)
     return {
-        "file_id": int(file_id),
+        "file_id": file_id,
         "site": site,
         "date_utc": date_utc,
         "time_utc": time_utc,
-        "group_id": f"{site}_{file_id}",  # уникальная «запись» для GroupKFold
+        "group_id": f"{site}_{file_id}",  # одна запись = один файл; int снимает ведущие нули
     }
 
 

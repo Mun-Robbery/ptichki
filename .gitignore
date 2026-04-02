@@ -11,10 +11,7 @@ dist/
 build/
 
 # Large competition audio (keep CSV/metadata in repo if needed)
-data/**/*.ogg
-data/train_audio/
-data/train_soundscapes/
-data/test_soundscapes/
+data/
 
 Thumbs.db
 .DS_Store
