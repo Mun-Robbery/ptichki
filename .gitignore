@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Large competition audio (keep CSV/metadata in repo if needed)
+data/**/*.ogg
+data/train_audio/
+data/train_soundscapes/
+data/test_soundscapes/
+
+Thumbs.db
+.DS_Store
